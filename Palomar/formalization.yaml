@@ -1,0 +1,155 @@
+version: "v0.4"
+
+project:
+  name: "A redundant flag can reverse a literal search in pandas"
+  description: >-
+    A character criterion decides invariance of normalized literal search under
+    an idempotent spelling. A separate criterion distinguishes searching a
+    folded word from matching a source segment. Binary input families attain
+    opposing dispatch discrepancies of density approaching one.
+  authors: [The-Anh Vu-Le]
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: ["cs.FL"]
+  msc2020: ["68R15"]
+
+sources:
+  - title: "A redundant flag can reverse a literal search in pandas"
+    type: original-proof
+    location: docs/paper/main.pdf
+    relationship: other
+  - title: "pandas 3.1.2"
+    type: "software"
+    location: "https://github.com/pandas-dev/pandas/blob/c00460c6f8607524c07f0b506fb232256e1dded2/pandas/core/arrays/string_arrow.py#L442-L463"
+    relationship: background
+  - title: "Unicode 16.0 default case algorithms"
+    type: "specification"
+    location: "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/"
+    relationship: background
+  - title: "Apache Arrow 27.0.0 substring dispatch"
+    type: "software"
+    location: "https://github.com/apache/arrow/blob/90e35ebf8f39f2919a806b393216ba4dc8e1ca5d/cpp/src/arrow/compute/kernels/scalar_string_ascii.cc#L1382-L1395"
+    relationship: background
+  - title: "Uppercase differences by storage"
+    type: "issue"
+    location: "https://github.com/pandas-dev/pandas/issues/52037"
+    relationship: background
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Words over arbitrary alphabets with letterwise mappings and an explicit
+    finite restriction of Unicode uppercase, simple folding and default full
+    folding. The application covers nonmissing texts in the case-insensitive
+    literal branch.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["See docs/CREDITS.md"]
+      framework: "Local command-line proof development"
+      tool_setup: >-
+        Lean 4.37.1 with the standard library, kernel reduction, library-wide
+        axiom inspection, NanoDa and Lake Comparator. The formalize-math-paper
+        workflow 4.8.3 guides review and packaging.
+      cost:
+        wall_time: "See docs/CREDITS.md"
+        spend_usd: "not tracked"
+        hardware: local machine
+      prompting_notes: Distinguish theorem hypotheses from observed release behavior.
+  spend_usd: "not tracked"
+  notes: "For the development record and review scope see docs/CREDITS.md."
+
+fidelity:
+  divergences: >-
+    Source traces and executable checks connect these mappings to pandas and
+    Arrow. Lean does not model locale rules, canonical normalization, regular
+    expressions or native string processing outside the stated alphabet.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Source, statement and executable checks described in docs/CREDITS.md"
+  notes: "The mathematical claims concern the explicit model. No human review is claimed."
+
+alignment:
+  namespace: LiteralCaseChallenge
+  statements:
+    - source: "thm:observations"
+      lean: LiteralCaseChallenge.indistinguishable
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:invariance"
+      lean: LiteralCaseChallenge.invariance
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:letters"
+      lean: LiteralCaseChallenge.fixed
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:letters"
+      lean: LiteralCaseChallenge.letter_test
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:implication"
+      lean: LiteralCaseChallenge.implication
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:bound"
+      lean: LiteralCaseChallenge.segment_hit
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:bound"
+      lean: LiteralCaseChallenge.boundaries
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Equivalence."
+    - source: "thm:policies"
+      lean: LiteralCaseChallenge.policies
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:policies"
+      lean: LiteralCaseChallenge.simple_implies_full
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:policies"
+      lean: LiteralCaseChallenge.counterexamples
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:words"
+      lean: LiteralCaseChallenge.enumeration
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:kelvin"
+      lean: LiteralCaseChallenge.kelvin_words
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:sharp"
+      lean: LiteralCaseChallenge.sharp_words
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
+    - source: "thm:count"
+      lean: LiteralCaseChallenge.frequency
+      module: Palomar.Solution
+      status: proved
+      note: "Proof in LiteralCase.Dispatch."
