@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 352" width="910" height="352" role="img" aria-labelledby="title desc">
+<title id="title">One literal pattern, opposing effects of a flag</title><desc id="desc">Kelvin loses a match. Sharp s gains one. The bottom bars show the fraction of binary inputs affected in either family.</desc>
+<rect width="910" height="352" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#15334d">
+<text x="15.00" y="28.00" text-anchor="start" font-size="25" fill="#15334d" font-weight="700">Effect of re.IGNORECASE on an Arrow string</text>
+<text x="15.00" y="55.00" text-anchor="start" font-size="16" fill="#577084" font-weight="400">Both calls use case=False and regex=False.</text>
+<text x="15.00" y="94.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="700">Input</text>
+<text x="259.00" y="94.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="700">Pattern</text>
+<text x="387.00" y="94.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="700">No flag</text>
+<text x="535.00" y="94.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="700">With flag</text>
+<text x="700.00" y="94.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="700">Full fold</text>
+<path d="M15.00 105.00 L892.00 105.00" fill="none" stroke="#d7e2e8" stroke-width="1" stroke-linecap="round"/>
+<text x="15.00" y="137.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="400">K   Kelvin (U+212A)</text>
+<text x="259.00" y="137.00" text-anchor="start" font-size="18" fill="#15334d" font-weight="400">k</text>
+<rect x="387" y="115" width="107.00" height="30" rx="6" fill="#00736f"/>
+<text x="440.00" y="136.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">yes</text>
+<rect x="535" y="115" width="107.00" height="30" rx="6" fill="#b13e16"/>
+<text x="588.00" y="136.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">no</text>
+<rect x="700" y="115" width="107.00" height="30" rx="6" fill="#00736f"/>
+<text x="753.00" y="136.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">yes</text>
+<text x="15.00" y="179.00" text-anchor="start" font-size="17" fill="#15334d" font-weight="400">ß   Sharp s (U+00DF)</text>
+<text x="259.00" y="179.00" text-anchor="start" font-size="18" fill="#15334d" font-weight="400">SS</text>
+<rect x="387" y="157" width="107.00" height="30" rx="6" fill="#b13e16"/>
+<text x="440.00" y="178.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">no</text>
+<rect x="535" y="157" width="107.00" height="30" rx="6" fill="#00736f"/>
+<text x="588.00" y="178.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">yes</text>
+<rect x="700" y="157" width="107.00" height="30" rx="6" fill="#00736f"/>
+<text x="753.00" y="178.00" text-anchor="middle" font-size="17" fill="white" font-weight="700">yes</text>
+<path d="M15.00 203.00 L892.00 203.00" fill="none" stroke="#d7e2e8" stroke-width="1" stroke-linecap="round"/>
+<text x="15.00" y="239.00" text-anchor="start" font-size="20" fill="#15334d" font-weight="700">Fraction reversed in each binary family</text>
+<text x="15.00" y="274.00" text-anchor="start" font-size="16" fill="#15334d" font-weight="400">n = 1</text>
+<text x="208.00" y="274.00" text-anchor="end" font-size="16" fill="#b13e16" font-weight="700">1 / 2</text>
+<rect x="15" y="287" width="193.00" height="16" rx="1" fill="#d7e2e8"/>
+<rect x="15" y="287" width="96.50" height="16" rx="1" fill="#b13e16"/>
+<text x="236.00" y="274.00" text-anchor="start" font-size="16" fill="#15334d" font-weight="400">n = 2</text>
+<text x="429.00" y="274.00" text-anchor="end" font-size="16" fill="#b13e16" font-weight="700">3 / 4</text>
+<rect x="236" y="287" width="193.00" height="16" rx="1" fill="#d7e2e8"/>
+<rect x="236" y="287" width="144.75" height="16" rx="1" fill="#b13e16"/>
+<text x="457.00" y="274.00" text-anchor="start" font-size="16" fill="#15334d" font-weight="400">n = 4</text>
+<text x="650.00" y="274.00" text-anchor="end" font-size="16" fill="#b13e16" font-weight="700">15 / 16</text>
+<rect x="457" y="287" width="193.00" height="16" rx="1" fill="#d7e2e8"/>
+<rect x="457" y="287" width="180.94" height="16" rx="1" fill="#b13e16"/>
+<text x="678.00" y="274.00" text-anchor="start" font-size="16" fill="#15334d" font-weight="400">n = 8</text>
+<text x="871.00" y="274.00" text-anchor="end" font-size="16" fill="#b13e16" font-weight="700">255 / 256</text>
+<rect x="678" y="287" width="193.00" height="16" rx="1" fill="#d7e2e8"/>
+<rect x="678" y="287" width="192.25" height="16" rx="1" fill="#b13e16"/>
+<text x="15.00" y="334.00" text-anchor="start" font-size="16" fill="#577084" font-weight="400">All words of length n have equal weight. The fraction is a model result.</text>
+</g></svg>

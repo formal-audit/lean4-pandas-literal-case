@@ -1,0 +1,5 @@
+Python upper and casefold match UCD 16.0 on every Unicode scalar
+UCD 16.0 simple pairs 1484 Arrow misses 27
+UCD 15.1 simple pairs 1457 Arrow misses 0
+simple pairs with distinct upper U+03F4 U+1E9E U+2126 U+212A U+212B
+full-fold image lengths [(1, 1453), (2, 88), (3, 16)]

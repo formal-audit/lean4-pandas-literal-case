@@ -1,0 +1,10 @@
+--- a/pandas/core/strings/accessor.py
++++ b/pandas/core/strings/accessor.py
+@@ -1548,5 +1548,7 @@
+                     stacklevel=find_stack_level(),
+                 )
+
++        if not regex:
++            flags = 0
+         result = self._data.array._str_contains(pat, case, flags, na, regex)
+         return self._wrap_result(result, fill_value=na, returns_string=False)

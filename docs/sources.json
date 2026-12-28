@@ -1,0 +1,26 @@
+{
+  "release": {
+    "revision": "c00460c6f8607524c07f0b506fb232256e1dded2",
+    "prefix": "pandas-3.1.2",
+    "url": "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz",
+    "files": {
+      "pandas/core/strings/accessor.py": "017d6781e3b40671cadd985dca5f0ea2e2d9d0cd183c012f55216208550ff5ff",
+      "pandas/core/strings/object_array.py": "9db84c9e75ffff595aab8bf25d2c6692cfaccbbe8dd9dabbebc3ec17b0495ca6",
+      "pandas/core/arrays/string_arrow.py": "38cc10b17d3c2033d73365ff34b740517c0d39d4f7042e4761c3a9a1ec85a1af",
+      "pandas/core/arrays/_arrow_string_mixins.py": "1970d3d839da68a41276c16979f0b57dd7c67ba7e04319262070ed437d4a871f",
+      "pandas/core/arrays/arrow/array.py": "aa903b8257fc6124b2e13c6b5dce814deb9b5e72549a0e422df79e920f168a9e"
+    }
+  },
+  "upstream": {
+    "revision": "e398c4f39b69f77267604d3497d8a5d25175c459",
+    "prefix": "pandas-e398c4f39b69f77267604d3497d8a5d25175c459",
+    "url": "https://codeload.github.com/pandas-dev/pandas/tar.gz/e398c4f39b69f77267604d3497d8a5d25175c459",
+    "files": {
+      "pandas/core/strings/accessor.py": "2fd87d9dbce8ba326c7749c73608776c0522b21aba7b7ddb32e6c7fe9b38b18f",
+      "pandas/core/strings/object_array.py": "51ae60a86595d68e90a96e85200e0d1ca88f94174fb3bc73667fbb9623f116cc",
+      "pandas/core/arrays/string_arrow.py": "3d9d0fe141ceeb3eda01bbaefa101a6f1d3bfc68ba0ff0cc6fb5d3d4383fa09e",
+      "pandas/core/arrays/_arrow_string_mixins.py": "c5deed74bbb1bf6b61086c4940968d5805f8c0a425d5d98061db84ef60c01eb3",
+      "pandas/core/arrays/arrow/array.py": "fca6e3984037fa84bf539c8d5420eee215e34d0f3ef515f30b06ebadf7605693"
+    }
+  }
+}

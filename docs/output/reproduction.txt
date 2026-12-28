@@ -1,0 +1,20 @@
+pandas 3.1.2 PyArrow 27.0.0 Python UCD 16.0.0
+text pattern Python Arrow Arrow+flag full segment
+K k 0 1 0 1 1
+ß SS 1 0 1 1 1
+ẞ ß 0 1 0 1 1
+ı i 1 0 1 0 0
+ß s 1 0 1 1 0
+Straße STRASSE 1 0 1 1 1
+Kelvin kelvin 0 1 0 1 1
+fluff ﬂu 1 0 1 1 1
+upper on ß SS ẞ
+scalar upper differences 150 with Python expansion 102
+scalar casefold differences 0
+n words Kelvin losses sharp-s gains
+0 1 0 0
+1 2 1 1
+2 4 3 3
+4 16 15 15
+8 256 255 255
+12 4096 4095 4095

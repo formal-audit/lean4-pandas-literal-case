@@ -1,0 +1,5 @@
+Arrow, rows 100000 median of 9 runs in milliseconds
+direct 2.93
+with flag 5.90
+patched with flag 2.95
+full fold 6.54

@@ -18,6 +18,7 @@ jobs:
           build: true
       - name: Check axioms and compare the interfaces
         run: |
+          lake env lean scripts/Alphabet.lean | diff -u docs/output/alphabet.txt -
           lake env lean scripts/Audit.lean | diff -u docs/output/lean.txt -
           lake env lake comparator --config=Palomar/comparator.json
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
