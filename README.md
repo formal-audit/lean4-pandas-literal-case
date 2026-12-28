@@ -4,6 +4,10 @@ Filtering the same column for the same literal can both gain and lose matches wh
 
 [Paper](docs/paper/main.pdf) · [LaTeX](docs/paper/main.tex) · [Proof map](docs/results.md) · [Source and prior work](docs/prior-work.md) · [Verification](docs/verification.md)
 
+## Prior work
+
+[Issue 52037](https://github.com/pandas-dev/pandas/issues/52037) and [Arrow issue 34599](https://github.com/apache/arrow/issues/34599) identify uppercase differences. [PR 72046](https://github.com/pandas-dev/pandas/pull/72046) documents storage differences, and [PR 66707](https://github.com/pandas-dev/pandas/pull/66707) corrects a regex rewrite that reached literal search. The redundant-flag effect here follows a separate dispatch condition. The proofs characterize invariance and source boundaries and count reversals on explicit input families. The [Unicode standard](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/) provides the equivalence used to compare policies.
+
 ## Try it
 
 ```python

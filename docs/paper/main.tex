@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1.07in,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{16344E}
+\definecolor{link}{HTML}{006B65}
+\usepackage[colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link]{hyperref}
+\hypersetup{pdfauthor={The-Anh Vu-Le}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\newcommand{\repofig}{\includegraphics[width=\linewidth]{.lake/paper/example.pdf}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{.25em}
+\setlength{\emergencystretch}{1em}
+\author{The-Anh Vu-Le}
+\date{}
+\hypersetup{pdftitle={A redundant flag can reverse a literal search in pandas}}
+\title{\color{ink}A redundant flag can reverse\\ a literal search in pandas}
+\newcommand{\hit}[1]{\mathsf{Hit}_{#1}}
+\newcommand{\seg}[1]{\mathsf{Seg}_{#1}}
+\newcommand{\sg}{\text{\ss}}
+\newcommand{\kel}{\mathsf{Kelvin}}
+\newcommand{\capsharp}{\mathsf{Sharp}}
+\newcommand{\di}{\mathsf{Dotless}}
+\newcommand{\subword}{\sqsubseteq}
+\begin{document}
+\maketitle
+\begin{abstract}
+In pandas 3.1.2 an Arrow-backed literal search with case sensitivity
+disabled can change its answer when passed a redundant regex flag.
+The flag selects an uppercase comparison in place of simple folding.
+On explicit binary input families the fraction of reversed answers is
+$1-2^{-n}$ in each direction. The examples separate a dispatch
+inconsistency from two policy decisions. Which equivalence classes
+should a search respect? May it match inside an expanded character?
+The answers admit character tests for letterwise transformations.
+Lean verifies the criteria, the restricted Unicode examples and the
+counts. A release replay and a candidate patch connect these statements
+to the software.
+\end{abstract}
+
+\section{A switch in literal mode}
+
+A caller filters a list of names for \code{STRASSE}. The name
+Stra\ss e can be found or missed, depending on whether a wrapper
+forwards \code{re.IGNORECASE} alongside \code{case=False}. The pattern is
+literal in both calls. The opposite direction occurs with the Kelvin
+sign (U+212A), which resembles an uppercase K.
+\begin{verbatim}
+import pandas as pd
+import re
+
+x = pd.Series(["\u212a"], dtype="string[pyarrow]")
+for f in (0, re.IGNORECASE):
+    print(bool(x.str.contains("k", case=False, regex=False, flags=f)[0]))
+\end{verbatim}
+
+The output is \code{True}, then \code{False}. A single symbol and a
+single-symbol pattern suffice. The API describes flags as parameters for
+the regular-expression module and distinguishes literal search
+\cite{accessor}. The minimal expectation studied here is that adding a
+redundant case flag to a case-insensitive literal query on the same
+column leaves its matches unchanged. It does not require a particular
+Unicode policy.
+
+The uppercase methods on Arrow and Python strings have known differences
+\cite{storage}. Literal matching uses a separate Arrow kernel. In the
+example the flag changes the very relation used for the search.
+
+\newpage
+\section{An observation criterion for search}
+
+Let $A^*$ denote finite words on an alphabet $A$. Write $p\subword x$
+if $x=upv$ for some words $u,v$. The empty word is allowed. A spelling
+$h:A\to A^*$ extends by concatenation to a homomorphism $H:A^*\to A^*$.
+Write
+\[
+ \hit H(x,p)\iff H(p)\subword H(x).
+\]
+For another spelling $f$ with extension $F$, say the search respects $F$
+if replacing either argument by a word with the same $F$-image cannot
+change the result. For instance the Unicode default caseless equality
+relation compares full folds \cite{ucd}. That equality alone does not
+choose a substring policy.
+
+\begin{lemma}[Observations]\label{thm:observations}
+For words $x,y$, equality of the answers
+$\hit H(x,p)\iff\hit H(y,p)$ for every $p$ is equivalent to $H(x)=H(y)$.
+\end{lemma}
+\begin{proof}
+Use $p=x$ and $p=y$. Each image is a contiguous subword of the other,
+so their lengths are equal and neither can have a nonempty remainder.
+Conversely, equal images have the same subwords.
+\end{proof}
+
+\begin{theorem}[Invariance]\label{thm:invariance}
+The search respects $F$ if and only if for all $x,y$,
+\[
+             F(x)=F(y)\quad\Longrightarrow\quad H(x)=H(y).
+\]
+\end{theorem}
+\begin{proof}
+Keep the pattern fixed and apply Lemma~\ref{thm:observations} to obtain
+necessity. Under the condition, both arguments in the subword test
+are unchanged by the allowed substitutions.
+\end{proof}
+
+Call $f$ stable when $b\in f(a)$ implies $f(b)=b$ as a one-symbol
+word. Stability implies idempotence of $F$, since the next pass fixes
+each output symbol individually.
+
+\begin{theorem}[Letter test]\label{thm:letters}
+For idempotent $F$, the search respects $F$ exactly when
+\[
+                         H(f(a))=h(a)\qquad(a\in A).
+\]
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:invariance} to $f(a)$ and $a$. For sufficiency
+concatenate the letter identities to get $H(F(x))=H(x)$ on every word.
+Thus equal $F$-images have equal $H$-images.
+\end{proof}
+
+\begin{proposition}[Implication]\label{thm:implication}
+If $F(h(a))=f(a)$ for every symbol $a$, then
+$\hit H(x,p)$ implies $\hit F(x,p)$ for every $x,p$.
+\end{proposition}
+\begin{proof}
+From $H(x)=uH(p)v$, apply $F$ throughout. The letter identities imply
+$F(H(x))=F(x)$ and $F(H(p))=F(p)$, giving the desired factorization.
+\end{proof}
+The order of the spellings in this hypothesis is important. It allows
+one search to return more hits than the other.
+
+\newpage
+\section{Where a match may start and end}
+
+To match a segment of the input under $F$, require
+\[
+   \seg F(x,p) \iff
+       \exists y\subword x,\quad F(y)=F(p).
+\]
+The boundaries of $y$ are between source symbols. In contrast
+$\hit F$ puts the boundaries in the output word.
+
+\begin{theorem}[Boundaries]\label{thm:bound}
+$\seg F$ always implies $\hit F$. If $f$ is stable and every $f(a)$
+is nonempty, the searches agree for all inputs exactly when
+$|f(a)|=1$ for all $a$.
+\end{theorem}
+\begin{proof}
+A factorization $x=uyv$ gives $F(x)=F(u)F(y)F(v)$, proving the
+implication. Suppose the searches agree. Let $b$ be the first symbol of
+$f(a)$. Stability gives $f(b)=b$. Thus $\hit F(a,b)$ holds. The
+corresponding source segment is nonempty because its image is $b$.
+Its only possible value is the whole one-symbol word $a$. Consequently
+$f(a)=b$. Conversely a one-symbol spelling acts position by position.
+A factorization of $F(x)$ at the endpoints of $F(p)$ splits $x$ at the
+same offsets. The resulting middle word has image $F(p)$.
+\end{proof}
+
+\section{Character policies on a closed alphabet}
+
+Let $U$ be uppercase, $S$ simple folding and $F$ full default folding.
+The table gives the restricted letter mappings from the Unicode
+Character Database \cite{data}. The symbol $\kel$ is U+212A,
+$\capsharp$ is U+1E9E and $\di$ is U+0131. The lowercase sharp s
+is U+00DF. The letters $\mathrm I$ and $\mathrm i$ are ASCII.
+No locale tailoring or canonical normalization is applied.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Source & Uppercase & Simple fold & Full fold\\
+\midrule
+K, k & K & k & k\\
+$\kel$ & $\kel$ & k & k\\
+S, s & S & s & s\\
+\ss & SS & \ss & ss\\
+$\capsharp$ & $\capsharp$ & \ss & ss\\
+I, i & I & i & i\\
+$\di$ & I & $\di$ & $\di$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Policies]\label{thm:policies}
+On this alphabet $\hit F$ respects $F$, whereas $\hit S$ and $\hit U$
+do not. Every $\hit S$ is a $\hit F$. The inclusion is strict.
+Uppercase and full-fold searches can disagree in either direction.
+A full-fold match can split an expansion.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:letters} with $\kel$ for $U$ and \ss{} for $S$.
+For $H=F$ use Theorem~\ref{thm:invariance}. The table gives
+$F(S(a))=F(a)$, so Proposition~\ref{thm:implication} applies.
+A sharp s matches ss under $F$ and fails under $S$.
+The pair $(\di,\mathrm i)$ matches only under $U$ among $U,F$.
+The pair $(\capsharp,\sg)$ matches under $S$ and $F$ but fails under
+$U$. A sharp s contains s after full folding, although neither its
+empty segment nor its whole self folds to a single s.
+\end{proof}
+
+\newpage
+\section{Opposite effects on binary words}
+
+Let $W_n(a,b)$ enumerate the words of length $n$ using $a$ or $b$.
+In the restricted Arrow model use $S$ with zero flags and $U$ with
+nonzero flags. The pattern remains literal throughout.
+
+\begin{lemma}[Enumeration]\label{thm:words}
+For $a\ne b$ the recursive list starting with the empty word and
+prepending each of $a,b$ to the previous list at each step enumerates
+$W_n(a,b)$ without repetition. Its length is $2^n$.
+\end{lemma}
+\begin{proof}
+Each nonempty word has a unique initial letter and tail. The initial
+letters distinguish the two sublists. Induct on length and double the
+number of words at each step.
+\end{proof}
+
+\begin{theorem}[Kelvin family]\label{thm:kelvin}
+For $x\in W_n(\mathrm K,\kel)$ and pattern $\mathrm k^n$, every input
+matches under $S$. Under $U$ exactly $\mathrm K^n$ matches.
+\end{theorem}
+\begin{proof}
+Both letters fold to k. Uppercase leaves the input fixed and sends the
+pattern to $\mathrm K^n$. Since the lengths agree, the match requires
+equality.
+\end{proof}
+
+\begin{theorem}[Sharp s family]\label{thm:sharp}
+For $x\in W_n(\mathrm s,\sg)$ and pattern $\mathrm s^{n+1}$, no input
+matches under $S$. Under $U$ every input except $\mathrm s^n$ matches.
+\end{theorem}
+\begin{proof}
+A simple fold preserves lengths. Uppercase produces a run of S of
+length $n+r$ when the input contains $r$ sharp s letters. This covers
+the pattern's $n+1$ copies exactly when $r>0$.
+\end{proof}
+
+\begin{corollary}[Count]\label{thm:count}
+In each family $2^n-1$ answers reverse. The affected fraction under
+uniform sampling is $1-2^{-n}$.
+\end{corollary}
+\begin{proof}
+In either list the exceptional constant word occurs once by
+Lemma~\ref{thm:words}. All other entries change their answer.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{.lake/paper/example.pdf}
+\end{center}
+
+\newpage
+\section{Release evidence and a correction}
+
+The pinned release is pandas 3.1.2 with PyArrow 27.0.0 under
+CPython 3.14.10 on Linux x86-64. The string accessor passes the flag
+to the array method. Arrow-backed strings take a fallback for nonzero
+flags. Its case-insensitive literal branch uses Python uppercase on
+both operands. With zero flags the Arrow kernel uses RE2 with the
+literal option and simple case folding \cite{arrow,re2}.
+The Arrow extension dtype has its own fallback with the same uppercase
+test. The audited main tree at \code{e398c4f39b69} retains the flag
+branches. The accompanying source map lists file hashes and line links.
+
+The executable checks compare the restriction in the table with Lean
+output and the release using all texts of length at most three and
+patterns of length at most two on that alphabet. They enumerate both
+binary families through length twelve. Across all scalar values the
+Python and Arrow uppercase outputs differ at 150 inputs, including
+102 for which Python expands the input. The pandas full folds agree
+on single scalars. Of the 1,484 nontrivial simple mappings in Unicode
+16.0, the Arrow literal kernel misses the 27 pairs absent from Unicode
+15.1. The test queries both directions of each listed pair. It does not
+infer the full Unicode version of a linked library or exclude additional
+matches. These are observations, separate from the Lean theorems.
+
+\paragraph{Flag handling.}
+The candidate patch sets the accessor's flag argument to zero when
+\code{regex=False}. It preserves the unflagged call in each backend
+and leaves regex requests intact. It changes results for callers using
+a nonzero flag to force fallback. Tests load an isolated copy of the
+released source with this patch and exercise literals, regex controls,
+missing values and the index accessor.
+
+\paragraph{A common policy.}
+Searching the full folds with an exact literal comparison implements
+$\hit F$. Theorem~\ref{thm:bound} explains why this may be inappropriate
+for highlighting a source span. A match inside a sharp s is admissible
+in transformed text. A caller requiring original offsets can instead
+check endpoints against cumulative folded lengths. Unicode distinguishes
+simple matching from explicit full conversion \cite{uts18}.
+
+On a local Arrow column of 100,000 short entries with identical answers
+for the measured queries, median times were 2.93 ms unflagged, 5.90 ms
+flagged, 2.95 ms with the patch and flag, and 6.54 ms with full folding.
+Full folding incurs a separate transformed column. These measurements
+do not estimate the prevalence of changed answers in real data.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{.12em}
+\bibitem{accessor}
+pandas developers. \href{https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html}
+{Series.str.contains}.
+\bibitem{storage}
+pandas \href{https://github.com/pandas-dev/pandas/issues/52037}{issue 52037}
+and \href{https://github.com/pandas-dev/pandas/pull/72046}{PR 72046},
+storage differences in string operations.
+\bibitem{ucd}
+Unicode Consortium. \href{https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/}
+{Unicode 16.0, Chapter 3}, Section 3.13.
+\bibitem{data}
+Unicode Consortium. \href{https://www.unicode.org/Public/16.0.0/ucd/}
+{Unicode Character Database 16.0}, CaseFolding, SpecialCasing and UnicodeData.
+\bibitem{arrow}
+Apache Arrow. \href{https://arrow.apache.org/docs/python/generated/pyarrow.compute.match_substring.html}
+{Substring matching}.
+\bibitem{re2}
+Google RE2. \href{https://github.com/google/re2/issues/262}
+{Issue 262, full case folding}.
+\bibitem{uts18}
+Unicode Consortium. \href{https://www.unicode.org/reports/tr18/}
+{Technical Standard 18}, Sections 1.5 and 2.4.
+\end{thebibliography}
+\end{document}
