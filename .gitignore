@@ -1,0 +1,7 @@
+/.lake
+/notes
+/.vscode
+/CLAUDE.md
+__pycache__/
+.venv/
+*.pyc

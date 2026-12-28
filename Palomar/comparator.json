@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "LiteralCaseChallenge.indistinguishable",
+    "LiteralCaseChallenge.invariance",
+    "LiteralCaseChallenge.fixed",
+    "LiteralCaseChallenge.letter_test",
+    "LiteralCaseChallenge.implication",
+    "LiteralCaseChallenge.segment_hit",
+    "LiteralCaseChallenge.boundaries",
+    "LiteralCaseChallenge.policies",
+    "LiteralCaseChallenge.simple_implies_full",
+    "LiteralCaseChallenge.counterexamples",
+    "LiteralCaseChallenge.enumeration",
+    "LiteralCaseChallenge.kelvin_words",
+    "LiteralCaseChallenge.sharp_words",
+    "LiteralCaseChallenge.frequency"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

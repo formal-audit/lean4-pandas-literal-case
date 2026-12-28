@@ -1,0 +1,14 @@
+name = "literalcase"
+version = "1.0.0"
+defaultTargets = ["LiteralCase", "Palomar"]
+
+[leanOptions]
+autoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "LiteralCase"
+
+[[lean_lib]]
+name = "Palomar"
+roots = ["Palomar.Challenge", "Palomar.Solution"]
